@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Spatie\Activitylog\Traits\LogsActivity;
+use Spatie\Activitylog\LogOptions;
+use App;
+
+class Role extends Model
+{
+    protected $with = ['role_translations'];
+
+    use LogsActivity;
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logAll()
+            ->logOnlyDirty()
+            ->useLogName('Role')
+            ->setDescriptionForEvent(fn(string $eventName) => "Role has been {$eventName}");
+    }
+
+    public function getTranslation($field = '', $lang = false){
+        $lang = $lang == false ? App::getLocale() : $lang;
+        $role_translation = $this->role_translations->where('lang', $lang)->first();
+        return $role_translation != null ? $role_translation->$field : $this->$field;
+    }
+
+    public function role_translations(){
+      return $this->hasMany(RoleTranslation::class);
+    }
+}

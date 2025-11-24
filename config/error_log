@@ -1,0 +1,8 @@
+[01-Jan-2025 18:02:21 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/coderpin/rubashamart.com/config/database.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/coderpin/rubashamart.com/config/database.php on line 16
+[01-Jan-2025 18:03:25 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/coderpin/rubashamart.com/config/database.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/coderpin/rubashamart.com/config/database.php on line 16
